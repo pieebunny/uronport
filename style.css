@@ -1,0 +1,597 @@
+/* ================= CORES MONOCROMÁTICAS: PRETO, PRATA E BRANCO ================= */
+:root {
+    /* PALETA: ROXO PROFUNDO, LARANJA, VERMELHO E ROSA */
+    --bg-main: #0c0814;         /* Roxo Noturno Quase Preto (Fundo geral do site) */
+    --bg-card: #181024;         /* Roxo Profundo (Fundo dos cards e seções) */
+    
+    --text-primary: #ffffff;   /* Branco Puro (Textos principais) */
+    --text-secondary: #cba6db; /* Lilás Acinzetado (Descrições e datas) */
+    
+    --accent: #ff007f;         /* Rosa Magenta Vibrante (Destaques e links) */
+    --accent-orange: #ff6b35;  /* Laranja Quente (Botões e detalhes) */
+    --accent-red: #e63946;     /* Vermelho Rubi (Bordas e destaques secundários) */
+    
+    --border-color: #321b4d;   /* Borda Roxo Escuro */
+    
+    --font-heading: 'Cormorant Garamond', serif;
+    --font-body: 'Manrope', sans-serif;
+}
+
+/* RESET E ESTRUTURA GERAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-main);
+    /* Pontinhos sutis em tom rosa/roxo */
+    background-image: radial-gradient(rgba(255, 0, 127, 0.12) 1px, transparent 1px);
+    background-size: 24px 24px;
+    color: var(--text-primary);
+    font-family: var(--font-body);
+}
+
+/* HEADER E LOGO APENAS EM TEXTO COM DEGRADÊ PRATEADO */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(10, 10, 12, 0.88);
+    backdrop-filter: blur(12px);
+    z-index: 1000;
+    border-bottom: 1px solid var(--border-color);
+}
+
+header .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 15px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    text-decoration: none;
+    display: inline-block;
+}
+
+/* ESCRITA UROCYNNA COM DEGRADÊ PRATEADO E TAMANHO EQUILIBRADO */
+.logo-text {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: lowercase;
+    
+    /* GRADIENTE: LARANJA -> VERMELHO -> ROSA MAGENTA -> BRANCO */
+    background: linear-gradient(
+        135deg, 
+        var(--accent-orange) 0%, 
+        var(--accent-red) 35%, 
+        var(--accent) 70%, 
+        #ffffff 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-fill-color: transparent;
+    
+    /* Sombra luminosa sutil em tom rosa/laranja */
+    filter: drop-shadow(0 0 10px rgba(255, 0, 127, 0.3));
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+/* Efeito ao passar o mouse na logo */
+.logo:hover .logo-text {
+    filter: drop-shadow(0 0 14px rgba(255, 107, 53, 0.5));
+}
+
+.logo:hover .logo-text {
+    transform: scale(1.03);
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+nav a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+nav a:hover {
+    color: var(--text-primary);
+}
+
+/* HERO SECTION */
+.hero {
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 100px 20px 40px;
+    background: transparent;
+}
+
+.hero h1 {
+    font-family: var(--font-heading);
+    font-size: 3.2rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    
+    /* GRADIENTE: LARANJA -> VERMELHO -> ROSA */
+    background: linear-gradient(135deg, #ff6b35 0%, #e63946 45%, #ff007f 90%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-fill-color: transparent;
+}
+
+.hero-content {
+    max-width: 800px;
+}
+
+.subtitle {
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.hero h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 400;
+    line-height: 1.1;
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    color: var(--accent);
+    font-style: italic;
+}
+
+.hero p {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto 35px;
+}
+
+.hero-button {
+    display: inline-block;
+    padding: 14px 36px;
+    border: 1px solid var(--accent);
+    color: var(--text-primary);
+    text-decoration: none;
+    border-radius: 40px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.hero-button:hover {
+    background: var(--text-primary);
+    color: var(--bg-main);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+}
+
+/* GALERIA */
+.gallery {
+    padding: 100px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-title span {
+    color: var(--text-secondary);
+    letter-spacing: 3px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.section-title h2 {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    font-weight: 400;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+/* Estado inicial do card antes de aparecer na tela */
+.card {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: var(--bg-card);
+    padding: 6px;
+    border: 1px solid var(--accent-red);
+    cursor: pointer;
+    
+    /* Prepara para a animação */
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Classe ativada pelo JavaScript quando o desenho aparece na tela */
+.card.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Efeito normal de hover ao passar o mouse */
+.card:hover {
+    transform: translateY(-8px);
+    border-color: var(--accent);
+    box-shadow: 0 0 20px rgba(255, 107, 53, 0.35);
+}
+
+.card img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    display: block;
+    border-radius: 4px;
+    transition: transform 0.5s ease;
+}
+
+/* Quando passa o mouse: A moldura ganha o tom laranja avermelhado e brilha */
+.card:hover {
+    transform: translateY(-8px);
+    border-color: var(--accent);
+    box-shadow: 0 0 20px rgba(255, 87, 34, 0.3); /* Glow laranja avermelhado */
+}
+
+.card .overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgba(10, 10, 12, 0.95) 0%, rgba(10, 10, 12, 0.2) 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 25px;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: #e2e8f0;
+    /* Sombra luminosa ao redor do card */
+    box-shadow: 0 10px 30px rgba(226, 232, 240, 0.15);
+}
+
+.card:hover img {
+    transform: scale(1.05);
+}
+
+.card:hover .overlay {
+    opacity: 1;
+}
+
+.overlay h3 {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+}
+
+.overlay p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.zoom-icon {
+    margin-top: 10px;
+    font-size: 0.8rem;
+    color: var(--accent);
+}
+
+/* SOBRE */
+.about {
+    padding: 100px 20px;
+    background-color: var(--bg-card);
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.about-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.about-image img {
+    width: 100%;
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+
+.about-text span {
+    color: var(--text-secondary);
+    letter-spacing: 3px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.about-text h2 {
+    font-family: var(--font-heading);
+    font-size: 2.8rem;
+    margin-bottom: 20px;
+}
+
+.about-text p {
+    color: var(--text-secondary);
+    margin-bottom: 15px;
+}
+
+/* CONTATO */
+.contact {
+    padding: 100px 20px;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.contact p {
+    color: var(--text-secondary);
+    margin-bottom: 30px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.btn-social {
+    padding: 12px 30px;
+    border-radius: 30px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-social:hover {
+    border-color: var(--text-primary);
+    color: var(--bg-main);
+    background: var(--text-primary);
+    transform: translateY(-3px);
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 30px 20px;
+    border-top: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+/* MODAL DE IMAGEM & ZOOM */
+#modal {
+    margin: auto;
+    border: none;
+    background: transparent;
+    padding: 20px;
+    max-width: 95vw;
+    max-height: 95vh;
+    overflow: auto;
+}
+
+#modal::backdrop {
+    background: rgba(10, 10, 12, 0.92);
+    backdrop-filter: blur(8px);
+}
+
+#modalImage {
+    display: block;
+    margin: 0 auto;
+    max-width: 85vw;
+    max-height: 80vh;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 0 30px rgba(0,0,0,0.8);
+    transition: transform 0.3s ease;
+    cursor: zoom-in;
+}
+
+#modalImage.zoomed {
+    transform: scale(1.6);
+    cursor: zoom-out;
+    margin: 100px auto;
+}
+
+/* Botão X Fixo no canto superior */
+#close {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    background: var(--text-primary);
+    border: none;
+    color: var(--bg-main);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 1.8rem;
+    cursor: pointer;
+    font-weight: bold;
+    z-index: 9999;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#close:hover {
+    transform: scale(1.1);
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 768px) {
+    .about-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    header .container {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+
+/* ================= ESTILO DA RAPOSA EM CÓDIGO (SVG) ================= */
+
+/* Garante que a raposa e o texto fiquem alinhados lado a lado */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Espaço entre a raposa e o texto "urocynna" */
+}
+
+/* Tamanho e cor base da raposa de código */
+.logo-fox-svg {
+    height: 50px; /* Mesma altura que definimos para o texto da logo no exercício anterior */
+    width: auto;
+    transition: transform 0.3s ease;
+}
+
+/* Aplica o degradê prateado nas partes da raposa */
+.logo-fox-svg .fox-part {
+    fill: var(--accent-orange);
+    transition: fill 0.3s ease;
+}
+
+.logo:hover .logo-fox-svg .fox-part {
+    fill: var(--accent); /* Fica Rosa quando passa o mouse! */
+}
+
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 48px;
+    height: 48px;
+    background-color: var(--bg-card);
+    color: var(--accent);
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 99;
+}
+
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.back-to-top:hover {
+    background-color: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+    transform: translateY(-4px);
+    box-shadow: 0 0 15px rgba(255, 0, 127, 0.4);
+}
+
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent-orange), var(--accent-red), var(--accent));
+    width: 0%;
+    z-index: 10000;
+    transition: width 0.1s ease-out;
+}
+
+.filter-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 30px 0 40px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    background-color: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+    padding: 10px 22px;
+    border-radius: 25px;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Quando o botão passa o mouse ou está selecionado */
+.filter-btn:hover, .filter-btn.active {
+    background: linear-gradient(135deg, var(--accent-orange), var(--accent));
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 0 15px rgba(255, 0, 127, 0.4);
+    transform: translateY(-2px);
+}
+
+/* Esconde os cards não selecionados */
+.card.hide {
+    display: none !important;
+}
+
+/* Esconde a barra de rolagem visual mantendo o movimento fluído */
+@media (max-width: 768px) {
+    html::-webkit-scrollbar {
+        display: none; /* Oculta no Chrome/Safari mobile */
+    }
+    html {
+        -ms-overflow-style: none;  /* IE and Edge */
+        scrollbar-width: none;  /* Firefox */
+    }
+}
+
+/* Força o grid da galeria a exibir os itens na ordem exata do HTML */
+.gallery-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)) !important;
+    flex-direction: initial !important;
+}
+
+/* Garante que nenhum card esteja com a ordem alterada */
+.gallery-grid .card {
+    order: initial !important;
+}
